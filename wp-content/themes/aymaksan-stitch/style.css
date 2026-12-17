@@ -4,7 +4,7 @@ Theme URI: https://aymaksanmakina.com
 Author: Aymaksan Makina
 Author URI: https://aymaksanmakina.com
 Description: Precision Defense Industrial - CNC Talaşlı İmalat Teması
-Version: 1.7.25
+Version: 1.7.26
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 8.0
@@ -346,7 +346,7 @@ body.nav-compact { padding-top: 64px; }
   transition: transform .3s cubic-bezier(.4, 0, .2, 1);
 }
 .primary-nav .nav-list li.is-open > a .dropdown-arrow,
-.primary-nav .nav-list li:focus-within > a .dropdown-arrow {
+.primary-nav .nav-list li:has(:focus-visible) > a .dropdown-arrow {
   transform: rotate(180deg);
   opacity: 1;
 }
@@ -383,7 +383,7 @@ body.nav-compact { padding-top: 64px; }
 }
 
 .primary-nav .nav-list li.is-open > .sub-menu,
-.primary-nav .nav-list li:focus-within > .sub-menu {
+.primary-nav .nav-list li:has(:focus-visible) > .sub-menu {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, 0);
@@ -3316,3 +3316,21 @@ html,body{overflow-x:clip}
 .v3d-ek-liste:empty{display:none}
 .v3d-ek-liste small{color:#64748b}
 .v3d-form-icerik label[hidden]{display:none}
+
+/* ===== Header animasyonları — tek zamanlama (1.7.26) ===== */
+:root{--hdr-t:320ms cubic-bezier(.4,0,.2,1)}
+.site-header-wrap{transition:transform var(--hdr-t)}
+.topbar{transition:max-height var(--hdr-t),opacity var(--hdr-t),border-color var(--hdr-t)}
+.site-header{transition:background var(--hdr-t),box-shadow var(--hdr-t)}
+.site-header .container,.site-logo-img{transition:height var(--hdr-t)}
+body{transition:padding-top var(--hdr-t)}
+/* Alt menü: tek animasyon, kaymadan yerinde açılır */
+.primary-nav .sub-menu{left:0;transform:translateY(6px);transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s;will-change:opacity,transform}
+.primary-nav .nav-list li.is-open > .sub-menu,
+.primary-nav .nav-list li:has(:focus-visible) > .sub-menu{transform:translateY(0);transition:opacity .2s ease,transform .2s ease,visibility 0s}
+.primary-nav .nav-list > li:last-child .sub-menu,
+.primary-nav .nav-list > li:nth-last-child(2) .sub-menu{left:auto;right:0}
+.primary-nav .sub-menu a::after{content:none}
+.primary-nav .sub-menu a{transition:background .2s ease,color .2s ease}
+.primary-nav .sub-menu a:hover{padding-left:14px}
+@media (prefers-reduced-motion:reduce){.site-header-wrap,.topbar,.site-header,.site-header .container,.site-logo-img,body,.primary-nav .sub-menu{transition:none!important}}

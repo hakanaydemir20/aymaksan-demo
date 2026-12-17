@@ -15,43 +15,9 @@
   to   { opacity: 1; transform: translateX(0); }
 }
 
-/* Header geçişleri */
-.site-header {
-  transition: height .3s ease, box-shadow .3s ease;
-}
+/* Header geçişleri style.css içinde (tek zamanlama). */
 
-.site-header.scrolled {
-  box-shadow: 0 4px 12px rgba(15, 23, 42, .08);
-}
-
-.site-header .container {
-  transition: height .3s ease;
-}
-
-.site-header .site-logo img {
-  transition: height .3s ease;
-}
-
-/* Nav link animasyonu */
-.primary-nav a {
-  position: relative;
-}
-
-.primary-nav a::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--precision-blue);
-  transition: width .25s ease;
-}
-
-.primary-nav a:hover::after,
-.primary-nav a.current-menu-item::after {
-  width: 100%;
-}
+/* Nav link + dropdown animasyonları style.css içinde (tek sistem). */
 
 /* Bento card hover */
 .bento-card,
@@ -157,58 +123,6 @@
 .btn-primary:active,
 .btn-secondary:active {
   transform: scale(.97);
-}
-
-/* Dropdown sub-menu */
-.primary-nav .menu-item-has-children {
-  position: relative;
-}
-
-.primary-nav .sub-menu {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  min-width: 220px;
-  background: var(--surface-container-lowest);
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-base);
-  box-shadow: var(--shadow-card);
-  display: none;
-  z-index: 100;
-  animation: fadeUp .2s ease;
-}
-
-.primary-nav .menu-item-has-children:hover .sub-menu,
-.primary-nav .menu-item-has-children:focus-within .sub-menu {
-  display: block;
-}
-
-.primary-nav .sub-menu li a {
-  display: block;
-  padding: 10px 16px;
-  font-size: 14px;
-  color: var(--on-surface);
-  border-bottom: 1px solid var(--outline-variant);
-}
-
-.primary-nav .sub-menu li:last-child a {
-  border-bottom: none;
-}
-
-.primary-nav .sub-menu li a:hover {
-  background: var(--surface-container-low);
-  color: var(--defense-navy);
-}
-
-/* Dropdown ok */
-.dropdown-arrow {
-  margin-left: 4px;
-  font-size: 10px;
-  transition: transform .2s;
-}
-
-.menu-item-has-children:hover .dropdown-arrow {
-  transform: rotate(180deg);
 }
 
 /* ─── Tesis Gallery — Stacked Card Deck ──────────────────────── */
