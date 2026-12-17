@@ -236,12 +236,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="material-symbols-outlined" aria-hidden="true">deployed_code</span>
           <strong>3D dosyanızı buraya sürükleyin</strong>
           <span>veya <u>bilgisayardan seçin</u></span>
-          <small>STEP · STP · IGES · STL · OBJ · 3MF · PLY · GLB — en fazla 25 MB</small>
+          <small>STEP · STP · IGES · STL · OBJ · 3MF · PLY · GLB — en fazla 25 MB<br>PDF teknik resim, DWG/DXF çizimleri teklif formunda eklenebilir</small>
         </label>
         <div class="v3d-yukleniyor" id="v3d-yukleniyor" hidden><span class="v3d-spin"></span> Model açılıyor…</div>
       </div>
-      <div class="v3d-arac" id="v3d-arac" hidden>
-        <span class="v3d-bilgi" id="v3d-bilgi"></span>
+      <div class="v3d-arac" id="v3d-arac">
+        <span class="v3d-bilgi" id="v3d-bilgi">3D modeliniz yoksa da olur: “Hızlı Teklif Al” ile yalnızca PDF teknik resim veya DWG/DXF çizim gönderebilirsiniz.</span>
         <button type="button" data-a="sigdir"><span class="material-symbols-outlined">fit_screen</span> Sığdır</button>
         <button type="button" data-a="tel"><span class="material-symbols-outlined">grid_on</span> Tel kafes</button>
         <button type="button" data-a="dondur"><span class="material-symbols-outlined">360</span> Döndür</button>
@@ -263,7 +263,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="v3d-adimlar">
         <h3>Nasıl çalışır?</h3>
-        <ol><li>3D dosyanızı yükleyin ve inceleyin.</li><li>“Hızlı Teklif Al”a basın, adınızı, e-postanızı ve telefonunuzu yazın.</li><li>Teklifiniz 24 saat içinde hazır. <strong>Acil Teklif</strong> ile 12 saat içinde dönüş.</li></ol>
+        <ol><li>3D dosyanızı yükleyin ve inceleyin.</li><li>“Hızlı Teklif Al”a basın, adınızı, e-postanızı ve telefonunuzu yazın; isterseniz PDF teknik resim, DWG/DXF çizim ekleyin.</li><li>Teklifiniz 24 saat içinde hazır. <strong>Acil Teklif</strong> ile 12 saat içinde dönüş.</li></ol>
       </div>
     </aside>
   </section>
@@ -280,6 +280,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <label>E-posta *<input name="eposta" type="email" required autocomplete="email"></label>
         <label>Telefon *<input name="telefon" type="tel" required autocomplete="tel" placeholder="05xx xxx xx xx"></label>
         <div class="v3d-iki"><label>Adet<input name="adet" inputmode="numeric" placeholder="ör. 50"></label><label>Malzeme / Not<input name="not" placeholder="ör. 6061 alüminyum"></label></div>
+        <label class="v3d-ek">Teknik resim / ek dosyalar <small>(PDF, DWG, DXF, JPG, PNG — birden fazla seçilebilir)</small>
+          <input type="file" name="ekler[]" id="v3d-ekler" multiple accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png,.tif,.tiff,.zip,.step,.stp,.stl,.iges,.igs,.x_t,.sldprt">
+        </label>
+        <ul class="v3d-ek-liste" id="v3d-ek-liste"></ul>
         <input name="website" tabindex="-1" autocomplete="off" class="v3d-hp" aria-hidden="true">
         <label class="v3d-onay"><input type="checkbox" name="kvkk" value="1" required> <span>Bilgilerimin ve dosyamın yalnızca teklif hazırlamak için işlenmesini onaylıyorum (<a href="../kvkk-aydinlatma-metni/" target="_blank">KVKK</a>).</span></label>
         <label class="v3d-onay"><input type="checkbox" name="dosya_gonder" value="1" checked> 3D dosyamı da teklif için gönder</label>

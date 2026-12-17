@@ -99,7 +99,7 @@ arac.addEventListener('click', (ev) => {
   const a = ev.target.closest('button')?.dataset.a; if (!a) return;
   if (a === 'sigdir' && model) sigdir();
   if (a === 'tel' && model) { tel = !tel; model.traverse((o) => o.isMesh && [].concat(o.material).forEach((m) => (m.wireframe = tel))); }
-  if (a === 'dondur') controls.autoRotate = !controls.autoRotate;
+  if (a === 'dondur' && controls) controls.autoRotate = !controls.autoRotate;
   if (a === 'yeni') inp.click();
   if (a === 'teklif') teklifAc(false);
   if (a === 'acil') teklifAc(true);
@@ -110,10 +110,14 @@ function teklifAc(acil) {
   $('v3d-baslik').textContent = acil ? 'Acil Teklif' : 'Hızlı Teklif';
   $('v3d-basari-baslik').textContent = acil ? 'Teklifiniz 12 saat içinde hazır.' : 'Teklifiniz 24 saat içinde hazır.';
   modal.classList.toggle('acil', acil);
+  form.dosya_gonder.closest('label').hidden = !dosya;
   $('v3d-dosya-ad').textContent = dosya ? `Dosya: ${dosya.name}` : '';
   form.querySelector('.v3d-form-icerik').hidden = false; $('v3d-basari').hidden = true; $('v3d-hata').textContent = '';
   modal.showModal();
 }
+$('v3d-ekler').addEventListener('change', (e) => {
+  $('v3d-ek-liste').innerHTML = [...e.target.files].map((f) => `<li>📎 ${f.name.replace(/[<>&]/g, '')} <small>${(f.size / 1048576).toFixed(1)} MB</small></li>`).join('');
+});
 modal.addEventListener('click', (e) => { if (e.target === modal || e.target.closest('[data-kapat]')) modal.close(); });
 
 form.addEventListener('submit', async (e) => {
@@ -123,6 +127,10 @@ form.addEventListener('submit', async (e) => {
   if (!form.checkValidity()) { hata.textContent = 'Lütfen ad soyad, e-posta, telefon girin ve onay kutusunu işaretleyin.'; return; }
   fd.append('action', 'aymaksan_3d_teklif'); fd.append('nonce', aym3d.nonce);
   if (dosya && fd.get('dosya_gonder')) fd.append('model', dosya, dosya.name);
+  const ekler = [...$('v3d-ekler').files];
+  const toplam = ekler.reduce((t, f) => t + f.size, (dosya && fd.get('dosya_gonder')) ? dosya.size : 0);
+  if (toplam > MAX) { hata.textContent = 'Dosyaların toplamı 25 MB sınırını aşıyor.'; return; }
+  if (ekler.length > 10) { hata.textContent = 'En fazla 10 ek dosya gönderilebilir.'; return; }
   if (model) { const s = new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3()); fd.append('olcu', `${s.x.toFixed(1)} x ${s.y.toFixed(1)} x ${s.z.toFixed(1)}`); }
   btn.disabled = true; btn.textContent = 'Gönderiliyor…'; hata.textContent = '';
   try {
@@ -130,7 +138,7 @@ form.addEventListener('submit', async (e) => {
     const j = window.AYM_DEMO ? (await new Promise((ok) => setTimeout(ok, 700)), { success: true })
       : await (await fetch(aym3d.ajaxUrl, { method: 'POST', body: fd, credentials: 'same-origin' })).json();
     if (!j.success) throw new Error(j.data?.msg || 'Gönderilemedi');
-    form.querySelector('.v3d-form-icerik').hidden = true; $('v3d-basari').hidden = false; const ac = $('v3d-acil').value; form.reset(); $('v3d-acil').value = ac;
+    form.querySelector('.v3d-form-icerik').hidden = true; $('v3d-basari').hidden = false; const ac = $('v3d-acil').value; form.reset(); $('v3d-acil').value = ac; $('v3d-ek-liste').innerHTML = '';
   } catch (err) { hata.textContent = err.message || 'Gönderilemedi. Lütfen telefonla ulaşın.'; }
   finally { btn.disabled = false; btn.textContent = 'Teklif İste'; }
 });
