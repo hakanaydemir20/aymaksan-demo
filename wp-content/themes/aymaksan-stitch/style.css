@@ -4,7 +4,7 @@ Theme URI: https://aymaksanmakina.com
 Author: Aymaksan Makina
 Author URI: https://aymaksanmakina.com
 Description: Precision Defense Industrial - CNC Talaşlı İmalat Teması
-Version: 1.7.30
+Version: 1.7.31
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 8.0
@@ -3358,3 +3358,6 @@ body{transition:padding-top var(--hdr-t)}
 .v3d-tanitim__olcu{position:absolute;right:14px;top:14px;font-family:var(--font-mono,monospace);font-size:.75rem;color:#93c5fd;opacity:.8}
 .v3d-tanitim__sahne:hover{border-color:rgba(96,165,250,.6)}
 @media (max-width:900px){.v3d-tanitim{padding:36px 0}.v3d-tanitim__grid{grid-template-columns:1fr;gap:24px}.v3d-tanitim__sahne{height:260px}}
+.blog-banner{margin:0 0 40px;border-radius:16px;overflow:hidden;box-shadow:0 12px 32px rgba(19,27,46,.12);max-width:1600px}
+.blog-banner img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.blog-title{line-height:1.2}
