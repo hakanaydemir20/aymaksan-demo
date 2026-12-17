@@ -4,7 +4,7 @@ Theme URI: https://aymaksanmakina.com
 Author: Aymaksan Makina
 Author URI: https://aymaksanmakina.com
 Description: Precision Defense Industrial - CNC Talaşlı İmalat Teması
-Version: 1.7.26
+Version: 1.7.27
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 8.0
@@ -3334,3 +3334,27 @@ body{transition:padding-top var(--hdr-t)}
 .primary-nav .sub-menu a{transition:background .2s ease,color .2s ease}
 .primary-nav .sub-menu a:hover{padding-left:14px}
 @media (prefers-reduced-motion:reduce){.site-header-wrap,.topbar,.site-header,.site-header .container,.site-logo-img,body,.primary-nav .sub-menu{transition:none!important}}
+
+/* ===== Ana sayfa 3D görüntüleyici tanıtımı (ilk ekran) ===== */
+.v3d-tanitim{background:radial-gradient(ellipse at 75% 50%,#1e3a8a 0%,#131b2e 55%,#0b1120 100%);color:#e2e8f0;padding:56px 0;overflow:hidden}
+.v3d-tanitim__grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.v3d-tanitim__etiket{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(96,165,250,.15);color:#93c5fd;font-size:.85rem;font-weight:600}
+.v3d-tanitim__etiket .material-symbols-outlined{font-size:18px}
+.v3d-tanitim h2{color:#fff;font-size:clamp(1.9rem,3.2vw,2.9rem);line-height:1.15;margin:16px 0 14px}
+.v3d-tanitim h2 span{color:#60a5fa;display:block}
+.v3d-tanitim p{color:#cbd5e1;font-size:1.08rem;max-width:600px}
+.v3d-tanitim p strong{color:#fff}
+.v3d-tanitim__btn{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
+.v3d-tanitim .btn-primary{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#131b2e}
+.v3d-tanitim__acil{display:inline-flex;align-items:center;gap:6px;padding:12px 20px;border-radius:999px;background:#dc2626;color:#fff;font-weight:600;text-decoration:none;transition:background .2s}
+.v3d-tanitim__acil:hover{background:#b91c1c;color:#fff}
+.v3d-tanitim__rozet{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:18px;font-size:.88rem;color:#94a3b8}
+.v3d-tanitim__rozet li{display:flex;align-items:center;gap:6px}
+.v3d-tanitim__rozet .material-symbols-outlined{font-size:18px;color:#60a5fa}
+.v3d-tanitim__sahne{position:relative;display:block;height:380px;border-radius:20px;border:1px solid rgba(96,165,250,.25);background:rgba(15,23,42,.35);overflow:hidden;cursor:pointer}
+.v3d-tanitim__sahne canvas{display:block;width:100%;height:100%}
+.v3d-tanitim__ipucu{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(15,23,42,.75);color:#e2e8f0;font-size:.8rem}
+.v3d-tanitim__ipucu .material-symbols-outlined{font-size:18px;color:#60a5fa}
+.v3d-tanitim__olcu{position:absolute;right:14px;top:14px;font-family:var(--font-mono,monospace);font-size:.75rem;color:#93c5fd;opacity:.8}
+.v3d-tanitim__sahne:hover{border-color:rgba(96,165,250,.6)}
+@media (max-width:900px){.v3d-tanitim{padding:36px 0}.v3d-tanitim__grid{grid-template-columns:1fr;gap:24px}.v3d-tanitim__sahne{height:260px}}
