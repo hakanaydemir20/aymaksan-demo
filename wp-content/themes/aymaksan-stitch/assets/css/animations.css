@@ -160,7 +160,7 @@
 .tesis-gallery__counter {
   font-family: var(--font-mono);
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.72);
   letter-spacing: 0.08em;
   flex-shrink: 0;
   padding-bottom: 4px;
